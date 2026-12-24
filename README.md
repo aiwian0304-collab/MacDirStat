@@ -11,103 +11,97 @@
 ![Price](https://img.shields.io/badge/Price-Free%20Forever-brightgreen)
 [![Buy Me a Coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/wianf1racing)
 
-**专为 MacBook 设计的免费开源磁盘空间分析与安全清理工具**  
 **A free, open-source disk space analyzer & safe cleaner built natively for MacBook (macOS).**
 
 Inspired by [WinDirStat](https://windirstat.net/) / [windirstat/windirstat](https://github.com/windirstat/windirstat) — reimagined with native Swift, SwiftUI & AppKit.  
-**100% 源码公开 · MIT 开源协议 · 完全免费 · 无广告 · 无网络上传**
+**100% open source · MIT licensed · Free forever · No ads · No telemetry · No network uploads**
 
-[English](#english) · [中文](#中文) · [⬇️ 直接下载成品 / Download](#download--下载)
+[⬇️ Download Latest Release](https://github.com/aiwian0304-collab/MacDirStat/releases/latest) · [Features](#-features) · [Safety](#-safety-first) · [Build from Source](#-build-from-source) · [☕ Support](#-buy-me-a-coffee)
 
 </div>
 
-> **平台说明 / Platform Note**：MacDirStat 是给 **MacBook / Mac 电脑（macOS）** 使用的桌面软件，不是 iPhone 上的 iOS App。原生适配 Apple Silicon（M1/M2/M3/M4 等 arm64 芯片），无需安装完整版 Xcode 即可从源码构建。
+> **Platform note**: MacDirStat is a desktop app for **MacBook / Mac computers running macOS** — it is not an iPhone/iOS app. It is built natively for Apple Silicon (M1, M2, M3, M4 and newer, arm64).
 
 ---
 
-## 界面预览 / Screenshots
+## Screenshots
 
-### 经典三栏总览（深色模式）· Classic Three-Pane Overview (Dark)
-参照 WinDirStat 经典布局：**左上目录树表格 + 右上扩展名颜色图例 + 底部整宽大矩形树图**。每种扩展名拥有独立鲜明颜色，与树图色块 1:1 对应。
+### Classic Three-Pane Overview (Dark Mode)
+The classic WinDirStat layout: **directory tree grid (top-left) + extension color legend (top-right) + full-width treemap (bottom)**. Every extension gets its own vivid color that matches the treemap blocks 1:1.
 ![Dark Treemap](docs/screenshots/treemap-dark.png)
 
-### 浅色模式 · Light Mode
-白色底色 + 清晰分隔描边 + 大号高对比标签，同样清爽易读。
+### Light Mode
+Clean light theme with crisp borders and high-contrast labels.
 ![Light Treemap](docs/screenshots/treemap-light.png)
 
-### 英文界面 · English Interface
-支持 **简体中文 / English** 一键实时切换，界面、菜单、弹窗提示同步更新。
-![English UI](docs/screenshots/treemap-en.png)
-
-### 安全清理建议 · Safe Cleanup Suggestions
-自动统计用户缓存、日志、Xcode 派生数据、模拟器缓存、iOS 备份等“空间大户”，清理只进废纸篓。
+### Safe Cleanup Suggestions
+One-click overview of caches, logs, Xcode DerivedData, Simulator caches, Trash and iOS backups. Everything is moved to the Trash, never permanently deleted.
 ![Cleanup](docs/screenshots/cleanup.png)
 
-### 首次扫描权限引导 · Full Disk Access Guide
-首次扫描前自动弹出权限引导，扫描后若仍有受保护目录无法读取，会在顶部显示醒目提示横幅，一键跳转系统设置或重新扫描。
+### Full Disk Access Guide
+On the first scan, a step-by-step guide explains how to enable Full Disk Access. If any folders are still unreadable after scanning, a prominent banner appears with a direct button to macOS System Settings and a Rescan action.
 ![Permission Prompt](docs/screenshots/permission-prompt.png)
-
-### 设置窗口：语言与权限 · Settings: Language & Permissions
-按 `⌘,` 或点击工具栏「Settings」打开，可切换语言并一键跳转 macOS 完全磁盘访问权限设置。
-<img src="docs/screenshots/settings-language.png" alt="Settings" width="460" />
 
 ---
 
-## 中文
+## ✨ Features
 
-### ✨ 功能亮点
+- **Directory Tree Grid** — expand/collapse folders, sort by Name, Size or File Count, read color-coded percentage-of-parent bars, double-click a folder to zoom into it in the treemap.
+- **Extension Color Legend** — each top extension has a distinct, high-contrast color matching the treemap 1:1. Click any row to highlight that extension in the treemap (everything else dims); click again to clear.
+- **Squarified Treemap** — area = size, color = extension, nested frames = folder hierarchy. Hover for a rich tooltip, click to select with a bold black-and-white outline, double-click to zoom, and navigate with breadcrumbs or the "Back" button.
+- **Top 300 Largest Files** — instantly see the biggest space hogs and their share of the scan.
+- **File Types Summary** — 12 categories (Video, Audio, Images, Documents, Code, Archives, Disk Images, etc.) plus the top 40 extensions.
+- **Duplicate Finder** — groups candidates by size and compares content with **SHA-256** (never deletes same-name files with different content). Keeps the oldest copy in each group by default; move checked copies to the Trash in one click.
+- **Safe Cleanup Suggestions** — measures user caches, logs, Xcode DerivedData, Simulator caches, Trash and iOS device backups. Cache-type folders can be emptied to the Trash (the folder itself is kept and recreated automatically).
+- **Full Disk Access Guide** — a permission prompt before the first scan plus an unreadable-folders banner after scanning, with direct links to macOS System Settings.
+- **Accurate Whole-Disk Stats** — deduplicates APFS firmlink anchors (like `/.nofollow`) and duplicate mount points by inode, so a 512 GB Mac never reports 800 GB.
+- **English by default** — the interface starts in English; you can switch to Chinese (Simplified) anytime in Settings (`⌘,`), and your choice is remembered.
+- **Extras** — real-time filename search, drag-and-drop a folder onto the window, disk volume capacity bars, Reveal in Finder, native macOS menus and shortcuts.
 
-- **目录列表（目录树表格）**：可展开/收起文件夹，显示大小、占比色条（相对父级）、文件数；支持按名称 / 大小 / 文件数排序，双击文件夹在树图中放大。
-- **颜色图例（扩展名表）**：每种扩展名一种高辨识度颜色，色块与树图严格一致；点击任意扩展名即可在树图中**高亮该类型文件**（其余自动变淡）。
-- **Squarified 矩形树图**：面积代表大小、颜色代表扩展名、嵌套方框代表文件夹层级；悬停弹出详情浮层，选中显示黑白双层高亮框，双击放大，面包屑与「返回上一级」自由导航。
-- **最大文件**：自动列出体积最大的前 300 个文件及占比。
-- **文件类型统计**：12 大类别（视频、音频、图片、文档、代码、压缩包、磁盘镜像等）汇总卡片 + 扩展名 Top 40。
-- **重复文件查找**：按大小分组 + **SHA-256 内容哈希**比对（不会误删内容不同的同名文件），默认每组保留最早的一份，勾选副本一键移到废纸篓。
-- **清理建议**：用户缓存、日志、Xcode DerivedData、模拟器缓存、废纸篓、iOS 设备备份体积统计，缓存类目录可安全清空到废纸篓（目录保留，系统自动重建）。
-- **中英文切换**：默认英文界面，可在设置窗口实时切换为简体中文（手动选择自动保存）。
-- **权限引导与整盘精准统计**：首次扫描前弹出「完全磁盘访问权限」引导；扫描后如有受保护目录未读取会显示橙色提示横幅；对 APFS 链接锚点（`/.nofollow` 等）与重复挂载卷按 inode 自动去重，整盘容量统计准确不翻倍。
-- **其它视图快捷入口**：实时文件名搜索、拖拽文件夹进窗口扫描、磁盘卷容量条、Finder 右键定位。
+---
 
-### 🛡️ 为什么不会弄坏电脑？
+## 🛡️ Safety First
 
-1. **扫描全程只读**：只读取文件名和大小，绝不修改、移动或删除文件；不跟随符号链接，避免循环与重复计数。
-2. **删除只有“移到废纸篓”一种方式**：没有永久删除按钮；每次删除都弹出二次确认框列明项目与大小，随时可在废纸篓恢复。
-3. **系统关键位置硬保护**：`/System`、`/usr`、`/bin`、`/sbin`、`/private`、`/Library`、`/opt`、`/Applications` 本身、用户主目录本身、`~/Library` 等一律禁止删除。
-4. **清理只碰缓存类目录**：清空缓存/日志目录里的内容时保留目录本身；废纸篓和 iOS 备份只提供「分析 / 打开」，不提供删除按钮。
-5. **零网络代码、零数据上传**：所有分析都在本机内存中完成。
+MacDirStat will never harm your Mac:
 
-### ⬇️ 下载与安装
+1. **Strictly read-only scanning** — it only reads file names and sizes. It never modifies, moves, or deletes files during a scan, and it never follows symbolic links.
+2. **Trash-only deletion** — there is no "delete permanently" button anywhere. Every deletion asks for confirmation, lists the items and total size, and can be undone from the macOS Trash.
+3. **Protected system locations** — `/System`, `/usr`, `/bin`, `/sbin`, `/private`, `/Library`, `/opt`, `/Applications` itself, your home folder itself, `~/Library`, and similar critical paths are hard-blocked from deletion.
+4. **Cleanup only touches cache-type folders** — emptying a cache or log folder keeps the folder itself. Trash and iOS backups are analysis-only and have no delete button.
+5. **Zero network code** — all analysis runs locally in memory; nothing is ever uploaded.
 
-从右侧 **[Releases](https://github.com/aiwian0304-collab/MacDirStat/releases/latest)** 下载 `MacDirStat-macOS-arm64.zip`，或直接点击：
-👉 **[下载 MacDirStat-macOS-arm64.zip（最新版）](https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-macOS-arm64.zip)**
+---
 
-1. 解压得到 `MacDirStat.app`，拖入「应用程序」文件夹（也可以直接双击运行）。
-2. **首次打开提示“未验证的开发者”？**  
-   本软件由社区个人免费开源分发，未使用付费的 Apple 开发者证书做公证（Notarization），且使用本机 ad-hoc 签名，这是 macOS Gatekeeper 的正常提示，不代表软件有毒。
-   - **方法一（推荐）**：在 Finder 中**右键点击** `MacDirStat.app` → 选择**「打开」** → 在弹窗中再点**「打开」**。
-   - **方法二（终端命令）**：
+## ⬇️ Download & Install
+
+Download `MacDirStat-macOS-arm64.zip` from the **[latest Release](https://github.com/aiwian0304-collab/MacDirStat/releases/latest)**, or use this direct link:
+
+👉 **[Download MacDirStat-macOS-arm64.zip (latest)](https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-macOS-arm64.zip)**
+
+1. Unzip the archive and drag `MacDirStat.app` into your **Applications** folder.
+2. **"Unidentified developer" warning on first launch?**  
+   This is a free community project, so the app is ad-hoc signed locally and not notarized with a paid Apple Developer certificate. That is normal macOS Gatekeeper behavior, not malware.
+   - **Option A (recommended)**: In Finder, **right-click** `MacDirStat.app` → **Open** → click **Open** in the dialog.
+   - **Option B (Terminal)**:
      ```bash
      xattr -cr /Applications/MacDirStat.app
      open /Applications/MacDirStat.app
      ```
-   - **最放心的方式**：不放心任何第三方编译包？查看下面「从源码自行构建」，1 分钟在自己电脑上编译，100% 透明可控。
+   - **Option C (most transparent)**: build it yourself from source in under a minute — see [Build from Source](#-build-from-source).
 
-### ☕ 打赏支持 / Support This Project
+---
 
-MacDirStat 完全免费开源，如果它帮你找回了宝贵的磁盘空间，欢迎请作者喝一杯咖啡（打赏完全自愿，不影响任何功能）：
+## 🔐 About Full Disk Access
 
-<a href="https://buymeacoffee.com/wianf1racing" target="_blank"><img src="https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-wianf1racing-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" /></a>
+macOS protects certain folders (other apps' containers, Mail, Messages, etc.). Without permission, MacDirStat skips those folders and shows an unreadable-folders banner — all other folders are still analyzed normally.
 
-👉 **打赏链接：https://buymeacoffee.com/wianf1racing**
+For complete results: **System Settings → Privacy & Security → Full Disk Access → enable MacDirStat**, then click **Rescan**. You can jump straight to that settings pane from the in-app permission prompt, the orange banner, or the Settings window.
 
-### 🔐 关于「完全磁盘访问权限」
+---
 
-macOS 默认保护部分目录（如其他 App 的容器数据、邮件、信息等）。未授权时软件会把这些目录标记为“无法访问”并跳过，不影响其它目录统计。  
-想看完整磁盘占用：**系统设置 → 隐私与安全性 → 完全磁盘访问权限 → 勾选 MacDirStat**，然后点击「重新扫描」（软件设置窗口里提供了一键打开该设置的按钮）。
+## 🛠️ Build from Source
 
-### 🛠️ 从源码自行构建（无需完整 Xcode）
-
-只需要 macOS 自带的 Command Line Tools（如果没有，先运行 `xcode-select --install`）：
+Requires only the macOS Command Line Tools (run `xcode-select --install` if you don't have them). A full Xcode installation is not required.
 
 ```bash
 git clone https://github.com/aiwian0304-collab/MacDirStat.git
@@ -116,99 +110,80 @@ cd MacDirStat
 open MacDirStat.app
 ```
 
-构建脚本会用 `swiftc` 编译全部 Swift 源码、组装 `.app` Bundle、复制图标与 `Info.plist` 并完成本机临时签名。
+`build.sh` compiles all Swift sources with `swiftc`, assembles the `.app` bundle, copies the icon and `Info.plist`, and ad-hoc signs it locally.
 
-**命令行参数（可选）**：
+**Optional command-line arguments:**
 
 ```bash
-# 启动后自动扫描指定目录
+# Scan a folder automatically on launch
 ./MacDirStat.app/Contents/MacOS/MacDirStat --scan ~/Downloads
 
-# 指定启动语言（zh 中文 / en 英文）
-./MacDirStat.app/Contents/MacOS/MacDirStat --scan ~ --lang en
-```
-
-### ⌨️ 快捷键
-
-| 快捷键 | 功能 |
-|---|---|
-| `⌘,` | 打开设置（切换中 / 英文） |
-| `⌘O` | 选择文件夹扫描 |
-| `⌘R` | 重新扫描 |
-| `⌘1` – `⌘5` | 切换五个视图（矩形树图 / 最大文件 / 文件类型 / 重复文件 / 清理建议） |
-| `⇧⌘F` | 在 Finder 中显示所选文件 |
-| `⌘⌫` | 把所选文件移到废纸篓（有确认弹窗） |
-| `⇧⌘D` | 查找重复文件 |
-| 双击树图 / 目录行 | 放大到该文件夹 |
-
-### 📂 代码结构
-
-```
-├── build.sh                     # 一键构建脚本（swiftc 直接编译）
-├── Resources/
-│   ├── Info.plist               # 应用配置与隐私权限说明文案
-│   └── AppIcon.icns             # 应用图标
-├── Sources/
-│   ├── MacDirStatApp.swift      # App 入口与菜单命令
-│   ├── AppModel.swift           # 核心状态：扫描/统计/重复文件/清理/废纸篓保护
-│   ├── Scanner.swift            # 只读递归扫描器（可取消、不跟随符号链接）
-│   ├── TreemapLayout.swift      # Squarified Treemap 矩形树图算法
-│   ├── TreemapView.swift        # AppKit 高性能画布绘制与交互
-│   ├── ClassicView.swift        # WinDirStat 经典三栏（目录树 + 颜色图例 + 树图）
-│   ├── ListViews.swift          # 最大文件 / 文件类型 / 重复文件视图
-│   ├── CleanupView.swift        # 清理建议视图
-│   ├── ContentView.swift        # 主窗口框架、工具栏、底部状态栏、欢迎页
-│   ├── SettingsView.swift       # 设置窗口（语言切换）
-│   ├── L10n.swift               # 中英文多语言文案
-│   ├── Models.swift             # 数据模型、分类色板、格式化工具
-│   └── SidebarView.swift        # 通用组件（磁盘行、清理卡片行等）
-├── scripts/make_icon.swift      # Logo 图标生成脚本
-└── .github/FUNDING.yml          # GitHub 打赏（Buy Me a Coffee）入口
+# Start in Chinese (zh) or English (en)
+./MacDirStat.app/Contents/MacOS/MacDirStat --scan ~ --lang zh
 ```
 
 ---
 
-## English
+## 🌐 Language
 
-### Overview
+The app starts in **English** by default. To switch to Chinese (Simplified), open **Settings** (`⌘,`) and pick it in the Language section. Your manual choice is saved for future launches.
 
-MacDirStat brings the classic WinDirStat experience to macOS with a native, high-contrast three-pane interface:
+---
 
-- **Top-left — Directory Tree Grid**: Expand/collapse folders, sort by Name, Size or File Count, and read color-coded percentage-of-parent bars.
-- **Top-right — Color Legend (Extensions)**: Each top extension gets a distinct color that matches the treemap blocks 1:1. Click any row to highlight that extension in the treemap.
-- **Bottom — Full-Width Treemap**: Vivid squarified rectangles with crisp borders, filename + size labels, rich hover tooltips, double-click zoom, and a thick black-and-white selection outline.
-- **More tools**: Top 300 Largest Files, File Type summary, SHA-256 Duplicate Finder, Safe Cleanup Suggestions (caches, logs, Xcode DerivedData), and real-time filename search.
-- **Language**: English by default, switch to 简体中文 instantly in Settings (`⌘,`).
-- **Accurate whole-disk stats**: Guides you to enable Full Disk Access, shows a clear banner for unreadable folders, and deduplicates APFS firmlink anchors (like `/.nofollow`) by inode so totals never double-count.
-- **Safe by design**: Read-only scanning, Trash-only deletion with confirmation, protected system paths.
+## ⌨️ Keyboard Shortcuts
 
-### Safety First
+| Shortcut | Action |
+|---|---|
+| `⌘,` | Open Settings (language switch) |
+| `⌘O` | Choose a folder to scan |
+| `⌘R` | Rescan current folder |
+| `⌘1` – `⌘5` | Switch views (Treemap / Largest Files / File Types / Duplicates / Cleanup) |
+| `⇧⌘F` | Reveal selected item in Finder |
+| `⌘⌫` | Move selected item to Trash (with confirmation) |
+| `⇧⌘D` | Find duplicate files |
+| Double-click treemap / tree row | Zoom into that folder |
 
-- Scanning is **strictly read-only** and never follows symbolic links.
-- Deletion **only moves items to the macOS Trash** and asks for confirmation every time.
-- Critical system paths (`/System`, `/usr`, `~/Library`, root home folder, etc.) are protected from deletion.
-- Zero networking code — nothing ever leaves your Mac.
+---
 
-### Download & Build
+## 📂 Project Structure
 
-Download `MacDirStat-macOS-arm64.zip` from [Releases](https://github.com/aiwian0304-collab/MacDirStat/releases/latest).  
-If macOS warns about an unidentified developer, **right-click → Open** once, or run `xattr -cr /Applications/MacDirStat.app`.
-
-Build from source (only Command Line Tools required):
-
-```bash
-git clone https://github.com/aiwian0304-collab/MacDirStat.git
-cd MacDirStat && ./build.sh && open MacDirStat.app
+```
+├── build.sh                     # One-command build script (swiftc, no Xcode needed)
+├── Resources/
+│   ├── Info.plist               # App configuration and privacy usage descriptions
+│   └── AppIcon.icns             # App icon
+├── Sources/
+│   ├── MacDirStatApp.swift      # App entry point and menu commands
+│   ├── AppModel.swift           # Core state: scan, stats, duplicates, cleanup, Trash safety
+│   ├── Scanner.swift            # Read-only recursive scanner (cancellable, inode dedup)
+│   ├── TreemapLayout.swift      # Squarified treemap algorithm
+│   ├── TreemapView.swift        # High-performance AppKit canvas and interactions
+│   ├── ClassicView.swift        # WinDirStat-style three-pane view (tree + legend + treemap)
+│   ├── ListViews.swift          # Largest files / File types / Duplicates views
+│   ├── CleanupView.swift        # Safe cleanup suggestions view
+│   ├── ContentView.swift        # Main window, custom toolbar, status bar, permission UI
+│   ├── SettingsView.swift       # Settings window (language, Full Disk Access)
+│   ├── L10n.swift               # English / Chinese localization
+│   ├── Models.swift             # Data models, color palette, formatting helpers
+│   └── SidebarView.swift        # Shared components (volume row, cleanup row)
+├── scripts/make_icon.swift      # App icon generator script
+└── .github/FUNDING.yml          # Sponsor link (Buy Me a Coffee)
 ```
 
-### ☕ Buy Me a Coffee
+---
 
-MacDirStat is 100% free and open source. If it helped you free up disk space, you can support development with a coffee (completely optional):
+## ☕ Buy Me a Coffee
+
+MacDirStat is 100% free and open source. If it helped you reclaim disk space, you can support development with a coffee — completely optional:
 
 <a href="https://buymeacoffee.com/wianf1racing" target="_blank"><img src="https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-wianf1racing-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" /></a>
 
 👉 **https://buymeacoffee.com/wianf1racing**
 
-### License
+---
+
+## License
 
 Released under the **[MIT License](LICENSE)** — free for personal and commercial use, open to modification and redistribution.
+
+Inspired by the original [WinDirStat](https://windirstat.net/) project; this is an independent macOS implementation and is not affiliated with the WinDirStat project.
