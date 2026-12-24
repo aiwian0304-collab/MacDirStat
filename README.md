@@ -74,20 +74,20 @@ MacDirStat will never harm your Mac:
 
 ## ⬇️ Download & Install
 
-Download `MacDirStat-macOS-arm64.zip` from the **[latest Release](https://github.com/aiwian0304-collab/MacDirStat/releases/latest)**, or use this direct link:
+Download the **`.dmg` installer** from the **[latest Release](https://github.com/aiwian0304-collab/MacDirStat/releases/latest)**:
 
-👉 **[Download MacDirStat-macOS-arm64.zip (latest)](https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-macOS-arm64.zip)**
+👉 **[Download MacDirStat-1.1.0-arm64.dmg (1.6 MB)](https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-1.1.0-arm64.dmg)**  
+Or the smaller [`.zip` (880 KB)](https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-macOS-arm64.zip).
 
-1. Unzip the archive and drag `MacDirStat.app` into your **Applications** folder.
-2. **"Unidentified developer" warning on first launch?**  
-   This is a free community project, so the app is ad-hoc signed locally and not notarized with a paid Apple Developer certificate. That is normal macOS Gatekeeper behavior, not malware.
-   - **Option A (recommended)**: In Finder, **right-click** `MacDirStat.app` → **Open** → click **Open** in the dialog.
-   - **Option B (Terminal)**:
-     ```bash
-     xattr -cr /Applications/MacDirStat.app
-     open /Applications/MacDirStat.app
-     ```
-   - **Option C (most transparent)**: build it yourself from source in under a minute — see [Build from Source](#-build-from-source).
+1. Double-click the `.dmg` to mount it, then drag `MacDirStat` onto the **Applications** shortcut.
+2. **"Apple could not verify MacDirStat" / "Unidentified developer" on first launch?**  
+   This is a free community project, so the app is ad-hoc signed locally and **not notarized with a paid Apple Developer certificate** (which costs $99/year). macOS Gatekeeper therefore blocks the first open — this is normal for free open-source macOS apps, not malware. The `.dmg` format does not bypass this; Apple requires notarization to remove it. **One command clears it permanently:**
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/MacDirStat.app
+   ```
+   Then reopen the app from Applications. Other options:
+   - **Right-click** `MacDirStat.app` → **Open** → **Open** in the dialog.
+   - **Build from source** yourself in under a minute — see [Build from Source](#-build-from-source).
 
 ---
 
