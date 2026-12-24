@@ -14,7 +14,7 @@ enum L {
         if let s = UserDefaults.standard.string(forKey: "MDSLanguage"), let v = AppLanguage(rawValue: s) {
             return v
         }
-        return .zh
+        return .en  // 默认英文，用户可在设置中手动切换中文（手动选择会持久化）
     }()
 
     @inline(__always)

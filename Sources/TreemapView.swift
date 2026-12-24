@@ -307,7 +307,7 @@ final class TreemapNSView: NSView {
     private func hitTestNode(_ p: CGPoint) -> TreemapCell? {
         for c in result.fileCells.reversed() where c.rect.contains(p) { return c }
         var best: TreemapCell?
-        for c in result.dirCells where c.rect.contains(p) {
+        for c in result.dirCells where c.node.size > 0 && c.area >= 600 && c.rect.contains(p) {
             if best == nil || c.area < best!.area { best = c }
         }
         return best

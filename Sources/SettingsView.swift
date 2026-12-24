@@ -20,8 +20,8 @@ struct SettingsView: View {
                     get: { model.language },
                     set: { model.setLanguage($0) }
                 )) {
-                    Text("简体中文").tag(AppLanguage.zh)
                     Text("English").tag(AppLanguage.en)
+                    Text("简体中文").tag(AppLanguage.zh)
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
@@ -36,6 +36,14 @@ struct SettingsView: View {
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.04)))
+
+            Toggle(L.t("每次运行首次扫描前，弹出完全磁盘访问权限提示", "Show Full Disk Access prompt before first scan each launch"),
+                  isOn: Binding(
+                    get: { model.promptPermissionBeforeScan },
+                    set: { model.setPromptPermission($0) }
+                  ))
+                .font(.system(size: 12))
+                .toggleStyle(.switch)
 
             // 权限设置
             VStack(alignment: .leading, spacing: 8) {
@@ -73,7 +81,7 @@ struct SettingsView: View {
 
             HStack {
                 Spacer()
-                Text("MacDirStat 1.0 · macOS")
+                Text("MacDirStat \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.0") · macOS")
                     .font(.system(size: 11))
                     .foregroundStyle(.tertiary)
             }

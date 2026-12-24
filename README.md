@@ -9,6 +9,7 @@
 ![Swift](https://img.shields.io/badge/Swift-5-orange?logo=swift)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Price](https://img.shields.io/badge/Price-Free%20Forever-brightgreen)
+[![Buy Me a Coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/wianf1racing)
 
 **专为 MacBook 设计的免费开源磁盘空间分析与安全清理工具**  
 **A free, open-source disk space analyzer & safe cleaner built natively for MacBook (macOS).**
@@ -42,8 +43,12 @@ Inspired by [WinDirStat](https://windirstat.net/) / [windirstat/windirstat](http
 自动统计用户缓存、日志、Xcode 派生数据、模拟器缓存、iOS 备份等“空间大户”，清理只进废纸篓。
 ![Cleanup](docs/screenshots/cleanup.png)
 
+### 首次扫描权限引导 · Full Disk Access Guide
+首次扫描前自动弹出权限引导，扫描后若仍有受保护目录无法读取，会在顶部显示醒目提示横幅，一键跳转系统设置或重新扫描。
+![Permission Prompt](docs/screenshots/permission-prompt.png)
+
 ### 设置窗口：语言与权限 · Settings: Language & Permissions
-按 `⌘,` 或点击工具栏「设置」打开，可切换语言并一键跳转 macOS 完全磁盘访问权限设置。
+按 `⌘,` 或点击工具栏「Settings」打开，可切换语言并一键跳转 macOS 完全磁盘访问权限设置。
 <img src="docs/screenshots/settings-language.png" alt="Settings" width="460" />
 
 ---
@@ -59,7 +64,8 @@ Inspired by [WinDirStat](https://windirstat.net/) / [windirstat/windirstat](http
 - **文件类型统计**：12 大类别（视频、音频、图片、文档、代码、压缩包、磁盘镜像等）汇总卡片 + 扩展名 Top 40。
 - **重复文件查找**：按大小分组 + **SHA-256 内容哈希**比对（不会误删内容不同的同名文件），默认每组保留最早的一份，勾选副本一键移到废纸篓。
 - **清理建议**：用户缓存、日志、Xcode DerivedData、模拟器缓存、废纸篓、iOS 设备备份体积统计，缓存类目录可安全清空到废纸篓（目录保留，系统自动重建）。
-- **中英文切换**：设置窗口实时切换简体中文与 English，选择自动保存。
+- **中英文切换**：默认英文界面，可在设置窗口实时切换为简体中文（手动选择自动保存）。
+- **权限引导与整盘精准统计**：首次扫描前弹出「完全磁盘访问权限」引导；扫描后如有受保护目录未读取会显示橙色提示横幅；对 APFS 链接锚点（`/.nofollow` 等）与重复挂载卷按 inode 自动去重，整盘容量统计准确不翻倍。
 - **其它视图快捷入口**：实时文件名搜索、拖拽文件夹进窗口扫描、磁盘卷容量条、Finder 右键定位。
 
 ### 🛡️ 为什么不会弄坏电脑？
@@ -85,6 +91,14 @@ Inspired by [WinDirStat](https://windirstat.net/) / [windirstat/windirstat](http
      open /Applications/MacDirStat.app
      ```
    - **最放心的方式**：不放心任何第三方编译包？查看下面「从源码自行构建」，1 分钟在自己电脑上编译，100% 透明可控。
+
+### ☕ 打赏支持 / Support This Project
+
+MacDirStat 完全免费开源，如果它帮你找回了宝贵的磁盘空间，欢迎请作者喝一杯咖啡（打赏完全自愿，不影响任何功能）：
+
+<a href="https://buymeacoffee.com/wianf1racing" target="_blank"><img src="https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-wianf1racing-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" /></a>
+
+👉 **打赏链接：https://buymeacoffee.com/wianf1racing**
 
 ### 🔐 关于「完全磁盘访问权限」
 
@@ -148,7 +162,8 @@ open MacDirStat.app
 │   ├── L10n.swift               # 中英文多语言文案
 │   ├── Models.swift             # 数据模型、分类色板、格式化工具
 │   └── SidebarView.swift        # 通用组件（磁盘行、清理卡片行等）
-└── scripts/make_icon.swift      # Logo 图标生成脚本
+├── scripts/make_icon.swift      # Logo 图标生成脚本
+└── .github/FUNDING.yml          # GitHub 打赏（Buy Me a Coffee）入口
 ```
 
 ---
@@ -163,6 +178,9 @@ MacDirStat brings the classic WinDirStat experience to macOS with a native, high
 - **Top-right — Color Legend (Extensions)**: Each top extension gets a distinct color that matches the treemap blocks 1:1. Click any row to highlight that extension in the treemap.
 - **Bottom — Full-Width Treemap**: Vivid squarified rectangles with crisp borders, filename + size labels, rich hover tooltips, double-click zoom, and a thick black-and-white selection outline.
 - **More tools**: Top 300 Largest Files, File Type summary, SHA-256 Duplicate Finder, Safe Cleanup Suggestions (caches, logs, Xcode DerivedData), and real-time filename search.
+- **Language**: English by default, switch to 简体中文 instantly in Settings (`⌘,`).
+- **Accurate whole-disk stats**: Guides you to enable Full Disk Access, shows a clear banner for unreadable folders, and deduplicates APFS firmlink anchors (like `/.nofollow`) by inode so totals never double-count.
+- **Safe by design**: Read-only scanning, Trash-only deletion with confirmation, protected system paths.
 
 ### Safety First
 
@@ -182,6 +200,14 @@ Build from source (only Command Line Tools required):
 git clone https://github.com/aiwian0304-collab/MacDirStat.git
 cd MacDirStat && ./build.sh && open MacDirStat.app
 ```
+
+### ☕ Buy Me a Coffee
+
+MacDirStat is 100% free and open source. If it helped you free up disk space, you can support development with a coffee (completely optional):
+
+<a href="https://buymeacoffee.com/wianf1racing" target="_blank"><img src="https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-wianf1racing-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" /></a>
+
+👉 **https://buymeacoffee.com/wianf1racing**
 
 ### License
 

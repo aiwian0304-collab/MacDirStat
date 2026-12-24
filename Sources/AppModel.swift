@@ -87,6 +87,30 @@ final class AppModel: ObservableObject {
     @Published var trashRequest: TrashRequest?
     @Published var toast: ToastMessage?
     @Published var language: AppLanguage = L.lang
+    @Published var showPermissionPrompt = false
+    @Published var unreadableBannerDismissed = false
+    @Published var promptPermissionBeforeScan: Bool = UserDefaults.standard.object(forKey: "MDSPromptPermission") as? Bool ?? true
+    private var pendingScanURL: URL?
+    private var didPromptPermissionThisSession = false
+
+    func setPromptPermission(_ on: Bool) {
+        promptPermissionBeforeScan = on
+        UserDefaults.standard.set(on, forKey: "MDSPromptPermission")
+    }
+
+    func openFullDiskAccessSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    func continuePendingScan() {
+        showPermissionPrompt = false
+        if let u = pendingScanURL {
+            pendingScanURL = nil
+            beginScan(url: u)
+        }
+    }
 
     func openSettings() {
         SettingsWindowManager.shared.show(model: self)
@@ -147,9 +171,7 @@ final class AppModel: ObservableObject {
         var modeRaw: String?
         if let i = args.firstIndex(of: "--view"), i + 1 < args.count { modeRaw = args[i + 1] }
         else if let v = env["MDS_VIEW"], !v.isEmpty { modeRaw = v }
-        if let raw = modeRaw {
-            if let m = ViewMode(rawValue: raw) { viewMode = m }
-        }
+        if let raw = modeRaw, let m = ViewMode(rawValue: raw) { viewMode = m }
         let langArg = args.firstIndex(of: "--lang").flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil } ?? env["MDS_LANG"]
         if let ls = langArg, let l = AppLanguage(rawValue: ls) { setLanguage(l) }
     }
@@ -200,6 +222,18 @@ final class AppModel: ObservableObject {
     }
 
     func startScan(url: URL) {
+        let std = url.standardizedFileURL
+        if promptPermissionBeforeScan && !didPromptPermissionThisSession {
+            didPromptPermissionThisSession = true
+            pendingScanURL = std
+            showPermissionPrompt = true
+            return
+        }
+        beginScan(url: std)
+    }
+
+    private func beginScan(url: URL) {
+        unreadableBannerDismissed = false
         let std = url.standardizedFileURL
         var isDir: ObjCBool = false
         guard FileManager.default.fileExists(atPath: std.path, isDirectory: &isDir) else {
