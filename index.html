@@ -307,7 +307,7 @@
       <h1>See where your<br/><span class="grad">disk space goes.</span></h1>
       <p class="lead">A native, WinDirStat-inspired disk space analyzer and safe cleaner built for MacBook. Vivid treemaps, exact inode deduplication, and read-only scanning — nothing on your Mac is ever modified.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-macOS-arm64.zip">
+        <a class="btn btn-primary btn-lg" href="https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-1.1.0-arm64.dmg">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           Download for MacBook
         </a>
@@ -318,7 +318,7 @@
       </div>
       <div class="hero-note">
         <span><b>v1.1.0</b> · macOS 14+ · Apple Silicon (arm64)</span>
-        <span><b>880 KB</b> · ZIP</span>
+        <span><b>1.6 MB</b> · DMG Installer</span>
       </div>
       <div class="trust">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Read-only scan</span>
@@ -451,22 +451,25 @@
       <img class="app-icon" src="logo.png" alt="MacDirStat app icon" />
       <h2>Reclaim your disk space today.</h2>
       <p class="sub">Free forever, open source under MIT. Built natively for Apple Silicon Macs running macOS 14 or later.</p>
-      <a class="btn btn-primary btn-lg" href="https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-macOS-arm64.zip">
+      <a class="btn btn-primary btn-lg" href="https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-1.1.0-arm64.dmg">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        Download MacDirStat 1.1.0
+        Download .dmg for MacBook
       </a>
+      <div style="margin-top:12px"><a href="https://github.com/aiwian0304-collab/MacDirStat/releases/latest/download/MacDirStat-macOS-arm64.zip" style="font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px">Or download the smaller .zip (880 KB)</a></div>
       <div class="dl-meta">
         <span class="pill">macOS 14.0+</span><span class="pill">Apple Silicon · arm64</span>
-        <span class="pill">MacDirStat-macOS-arm64.zip · 880 KB</span><span class="pill">MIT License</span>
+        <span class="pill">MacDirStat-1.1.0-arm64.dmg · 1.6 MB</span><span class="pill">MIT License</span>
       </div>
       <div class="steps">
-        <div class="step"><div class="num">01</div><h4>Download &amp; unzip</h4><p>Grab the latest ZIP from GitHub Releases and extract MacDirStat.app.</p></div>
-        <div class="step"><div class="num">02</div><h4>Drag to Applications</h4><p>On first open, right-click the app → Open (it is ad-hoc signed, not paid-notarized).</p></div>
+        <div class="step"><div class="num">01</div><h4>Download &amp; open the DMG</h4><p>Double-click <code>MacDirStat-1.1.0-arm64.dmg</code> to mount the installer image.</p></div>
+        <div class="step"><div class="num">02</div><h4>Drag to Applications</h4><p>Drag MacDirStat onto the Applications shortcut, then open it from Applications / Launchpad.</p></div>
         <div class="step"><div class="num">03</div><h4>Enable Full Disk Access</h4><p>Follow the in-app guide for complete results, then enjoy an accurate, clutter-free disk map.</p></div>
       </div>
-      <div style="text-align:left;max-width:560px;margin:26px auto 0">
-        <p style="font-size:12.5px;color:var(--muted)">macOS shows an "Unidentified developer" warning for free, non-notarized apps. If Gatekeeper blocks launch, run once in Terminal:</p>
-        <div class="cmd"><span id="cmdText">xattr -cr /Applications/MacDirStat.app</span><button id="copyBtn">Copy</button></div>
+      <div style="text-align:left;max-width:600px;margin:30px auto 0;padding:18px 20px;border-radius:14px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.28)">
+        <p style="font-size:13px;font-weight:700;color:#fcd34d;margin-bottom:6px">⚠️ "Apple could not verify MacDirStat" on first launch?</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Because this is a free, community-signed open-source app (not paid-notarized by Apple), macOS Gatekeeper blocks the first launch. This is normal and safe — one command clears it permanently:</p>
+        <div class="cmd"><span id="cmdText">xattr -dr com.apple.quarantine /Applications/MacDirStat.app</span><button id="copyBtn">Copy</button></div>
+        <p style="font-size:11.5px;color:var(--dim);margin-top:10px">Paste into Terminal (⌘Space → "Terminal"), press Return, then reopen the app. Alternatively right-click the app → Open → Open.</p>
       </div>
     </div>
 
