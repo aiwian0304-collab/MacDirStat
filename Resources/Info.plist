@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>MacDirStat</string>
+	<key>CFBundleExecutable</key>
+	<string>MacDirStat</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.macdirstat.app</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>MacDirStat</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>MacDirStat 需要读取桌面文件夹的大小，用于分析磁盘空间占用。所有分析均在本机完成，不会上传或修改文件。</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>MacDirStat 需要读取文稿文件夹的大小，用于分析磁盘空间占用。所有分析均在本机完成，不会上传或修改文件。</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>MacDirStat 需要读取下载文件夹的大小，用于分析磁盘空间占用。所有分析均在本机完成，不会上传或修改文件。</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>MacDirStat 需要读取外接磁盘的大小，用于分析磁盘空间占用。</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>MacDirStat 需要读取网络卷的大小，用于分析磁盘空间占用。</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>MacDirStat 使用 Finder 显示你选择的文件位置。</string>
+</dict>
+</plist>

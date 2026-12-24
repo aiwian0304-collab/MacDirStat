@@ -1,0 +1,12 @@
+# Build artifacts
+MacDirStat.app/
+*.zip
+*.dmg
+build/
+.build/
+DerivedData/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
